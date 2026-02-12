@@ -1,0 +1,1427 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Immortals of Meluha — Hindi Audio + Animated Visual Companion (Fan-made)</title>
+  <style>
+    :root{
+      --bg0:#070915;
+      --bg1:#0c1230;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.09);
+      --stroke: rgba(255,255,255,.14);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.68);
+      --muted2: rgba(255,255,255,.52);
+      --accent:#7c5cff;
+      --accent2:#18e0c9;
+      --good:#35d07f;
+      --warn:#ffce5c;
+      --bad:#ff5b7a;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --r: 16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--text);
+      font: 14px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1200px 600px at 15% 10%, rgba(124,92,255,.28), transparent 60%),
+        radial-gradient(900px 500px at 80% 30%, rgba(24,224,201,.18), transparent 55%),
+        radial-gradient(800px 500px at 50% 90%, rgba(255,91,122,.10), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow:hidden;
+    }
+    .app{
+      height:100%;
+      width:100%;
+      display:flex;
+      min-height:0;
+    }
+    .sidebar{
+      width: 320px;
+      min-width: 240px;
+      max-width: 420px;
+      padding: 14px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      border-right: 1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      min-height:0;
+    }
+    .brand{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+      padding:12px;
+      border:1px solid var(--stroke);
+      border-radius: var(--r);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+    }
+    .brand h1{
+      font-size: 14px;
+      margin:0 0 6px 0;
+      letter-spacing:.2px;
+    }
+    .brand .sub{
+      font-size: 12px;
+      color: var(--muted);
+      margin:0;
+    }
+    .pill{
+      font-size: 11px;
+      color: rgba(255,255,255,.86);
+      background: rgba(124,92,255,.18);
+      border: 1px solid rgba(124,92,255,.28);
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space:nowrap;
+      user-select:none;
+    }
+
+    .notice{
+      padding:10px 12px;
+      border:1px dashed rgba(255,255,255,.20);
+      border-radius: var(--r);
+      background: rgba(0,0,0,.18);
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .notice b{ color: rgba(255,255,255,.86); }
+
+    .chapterList{
+      flex:1;
+      min-height:0;
+      overflow:auto;
+      padding-right: 6px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .chapterCard{
+      border:1px solid var(--stroke);
+      border-radius: var(--r);
+      background: rgba(255,255,255,.04);
+      padding:10px;
+      cursor:pointer;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      user-select:none;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .chapterCard:hover{
+      transform: translateY(-1px);
+      border-color: rgba(255,255,255,.22);
+      background: rgba(255,255,255,.06);
+    }
+    .chapterCard.active{
+      border-color: rgba(24,224,201,.42);
+      background:
+        linear-gradient(180deg, rgba(24,224,201,.12), rgba(124,92,255,.10));
+      box-shadow: 0 16px 44px rgba(0,0,0,.35);
+    }
+    .chapterTitle{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      margin:0 0 6px 0;
+      font-size: 13px;
+    }
+    .chapterMeta{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      align-items:center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .tag{
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.04);
+      color: rgba(255,255,255,.72);
+      font-size: 11px;
+      white-space:nowrap;
+    }
+
+    .main{
+      flex:1;
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      min-height:0;
+      padding: 14px;
+      gap:12px;
+    }
+
+    .topRow{
+      display:flex;
+      align-items:stretch;
+      gap:12px;
+      min-height:0;
+    }
+    .stage{
+      flex: 1;
+      min-width:0;
+      border-radius: calc(var(--r) + 4px);
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.03);
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+      min-height: 260px;
+      display:flex;
+      flex-direction:column;
+    }
+    canvas{
+      width:100%;
+      height:100%;
+      display:block;
+      flex:1;
+    }
+    .stageHUD{
+      position:absolute;
+      inset: 12px 12px auto 12px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+      pointer-events:none;
+    }
+    .hudLeft, .hudRight{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      max-width: 68%;
+    }
+    .hudRight{ align-items:flex-end; max-width: 40%; }
+    .hudTitle{
+      margin:0;
+      font-size: 13px;
+      letter-spacing:.2px;
+      color: rgba(255,255,255,.92);
+      text-shadow: 0 8px 30px rgba(0,0,0,.35);
+    }
+    .hudSub{
+      margin:0;
+      font-size: 12px;
+      color: var(--muted);
+      text-shadow: 0 8px 30px rgba(0,0,0,.35);
+    }
+    .hudBadge{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.20);
+      backdrop-filter: blur(6px);
+      color: rgba(255,255,255,.86);
+      font-size: 12px;
+      text-shadow: 0 8px 30px rgba(0,0,0,.35);
+    }
+
+    .panel{
+      width: 360px;
+      min-width: 260px;
+      max-width: 460px;
+      border-radius: calc(var(--r) + 4px);
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.03);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      min-height:0;
+    }
+    .panelHeader{
+      padding: 12px 12px 10px 12px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .panelHeader h2{
+      margin:0;
+      font-size: 13px;
+      letter-spacing:.2px;
+    }
+    .panelHeader .mini{
+      font-size: 12px;
+      color: var(--muted);
+      margin:0;
+    }
+    .panelBody{
+      flex:1;
+      min-height:0;
+      overflow:auto;
+      padding: 10px 12px 12px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .beat{
+      border:1px solid rgba(255,255,255,.14);
+      border-radius: 14px;
+      background: rgba(0,0,0,.16);
+      padding: 10px;
+      cursor:pointer;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      user-select:none;
+    }
+    .beat:hover{
+      transform: translateY(-1px);
+      border-color: rgba(255,255,255,.22);
+      background: rgba(0,0,0,.22);
+    }
+    .beat.active{
+      border-color: rgba(24,224,201,.42);
+      background: linear-gradient(180deg, rgba(24,224,201,.12), rgba(0,0,0,.14));
+    }
+    .beatTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom: 6px;
+    }
+    .beatLabel{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      min-width:0;
+    }
+    .beatIdx{
+      width: 26px;
+      height: 26px;
+      border-radius: 9px;
+      display:grid;
+      place-items:center;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.14);
+      font-size: 12px;
+      color: rgba(255,255,255,.80);
+      flex: 0 0 auto;
+    }
+    .beatName{
+      margin:0;
+      font-size: 12px;
+      color: rgba(255,255,255,.88);
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+    .beatMeta{
+      font-size: 11px;
+      color: var(--muted2);
+      white-space:nowrap;
+      flex: 0 0 auto;
+    }
+    .beatText{
+      margin:0;
+      color: rgba(255,255,255,.76);
+      font-size: 12px;
+    }
+    .controls{
+      border: 1px solid var(--stroke);
+      border-radius: calc(var(--r) + 4px);
+      background: rgba(255,255,255,.03);
+      box-shadow: var(--shadow);
+      padding: 10px 12px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .btnRow, .sliders, .toggles{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    button{
+      appearance:none;
+      border:none;
+      background: rgba(255,255,255,.06);
+      color: rgba(255,255,255,.92);
+      border:1px solid rgba(255,255,255,.14);
+      padding: 9px 10px;
+      border-radius: 12px;
+      cursor:pointer;
+      transition: transform .10s ease, background .12s ease, border-color .12s ease;
+      user-select:none;
+    }
+    button:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.08);
+      border-color: rgba(255,255,255,.22);
+    }
+    button:active{ transform: translateY(0px) scale(.99); }
+    button.primary{
+      background: linear-gradient(180deg, rgba(124,92,255,.40), rgba(124,92,255,.18));
+      border-color: rgba(124,92,255,.46);
+    }
+    button.good{
+      background: linear-gradient(180deg, rgba(53,208,127,.32), rgba(53,208,127,.14));
+      border-color: rgba(53,208,127,.44);
+    }
+    button.warn{
+      background: linear-gradient(180deg, rgba(255,206,92,.26), rgba(255,206,92,.10));
+      border-color: rgba(255,206,92,.40);
+      color: rgba(255,255,255,.92);
+    }
+    button.ghost{
+      background: rgba(0,0,0,.12);
+      border-color: rgba(255,255,255,.16);
+      color: rgba(255,255,255,.82);
+    }
+    button:focus{ outline: 2px solid rgba(24,224,201,.35); outline-offset: 2px; }
+
+    .slider{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.12);
+      color: var(--muted);
+      font-size: 12px;
+    }
+    input[type="range"]{ width: 140px; }
+    select{
+      background: rgba(0,0,0,.16);
+      color: rgba(255,255,255,.90);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 12px;
+      padding: 8px 10px;
+      max-width: 240px;
+    }
+    .progress{
+      flex: 1 1 220px;
+      min-width: 200px;
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .bar{
+      height: 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.16);
+      overflow:hidden;
+      position:relative;
+    }
+    .bar > i{
+      display:block;
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, rgba(24,224,201,.75), rgba(124,92,255,.75));
+      border-radius: 999px;
+      transition: width .12s linear;
+    }
+    .progMeta{
+      display:flex;
+      justify-content:space-between;
+      color: var(--muted2);
+      font-size: 12px;
+      gap:10px;
+    }
+
+    .kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 8px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.16);
+      color: rgba(255,255,255,.82);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .sidebar{ width: 280px; }
+      .panel{ width: 320px; }
+    }
+    @media (max-width: 860px){
+      body{ overflow:auto; }
+      .app{
+        flex-direction:column;
+        overflow:auto;
+      }
+      .sidebar{
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--stroke);
+      }
+      .main{ padding-top: 10px; }
+      .topRow{
+        flex-direction:column;
+      }
+      .panel{
+        width: 100%;
+        max-width:none;
+      }
+      .stage{ min-height: 280px; }
+      input[type="range"]{ width: 120px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div>
+          <h1>Immortals of Meluha (Book 1) — Hindi Audio + Visuals</h1>
+          <p class="sub">Fan-made “animated audiobook companion” (no original book text/audio included).</p>
+        </div>
+        <div class="pill" title="Runs fully offline in this page">Offline • Vanilla</div>
+      </div>
+
+      <div class="notice">
+        <b>Note:</b> This page generates <b>original</b> Hindi narration and stylized animations inspired by epic themes.
+        It does <b>not</b> include the book’s text or official audiobook. Use it as a mood/scene companion while you read/listen elsewhere.
+      </div>
+
+      <div class="chapterList" id="chapterList" aria-label="Chapters"></div>
+
+      <div class="notice">
+        Shortcuts:
+        <span class="kbd">Space</span> play/pause • <span class="kbd">→</span> next beat • <span class="kbd">←</span> prev beat
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topRow">
+        <section class="stage" aria-label="Animation stage">
+          <canvas id="c"></canvas>
+          <div class="stageHUD">
+            <div class="hudLeft">
+              <p class="hudTitle" id="hudTitle">—</p>
+              <p class="hudSub" id="hudSub">—</p>
+            </div>
+            <div class="hudRight">
+              <div class="hudBadge" id="hudBadge">🎧 Voice: <span id="voiceName">Auto</span></div>
+              <div class="hudBadge" id="sceneBadge">🎬 Scene: <span id="sceneName">—</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Beat list">
+          <div class="panelHeader">
+            <div>
+              <h2 id="panelTitle">Beats</h2>
+              <p class="mini" id="panelSub">Select a beat to jump there.</p>
+            </div>
+            <select id="voiceSelect" title="Speech synthesis voice (if available)"></select>
+          </div>
+          <div class="panelBody" id="beatList"></div>
+        </section>
+      </div>
+
+      <section class="controls" aria-label="Playback controls">
+        <div class="btnRow">
+          <button class="ghost" id="prevBtn" title="Previous beat (←)">⏮️ Prev</button>
+          <button class="good" id="playBtn" title="Play/Pause (Space)">▶️ Play</button>
+          <button class="ghost" id="nextBtn" title="Next beat (→)">Next ⏭️</button>
+          <button class="primary" id="replayBtn" title="Replay current beat">🔁 Replay</button>
+        </div>
+
+        <div class="progress" aria-label="Progress">
+          <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <i id="barFill"></i>
+          </div>
+          <div class="progMeta">
+            <span id="timeLabel">Beat 0/0 • 0:00</span>
+            <span id="hintLabel">Tip: pick a chapter, then press Play</span>
+          </div>
+        </div>
+
+        <div class="sliders">
+          <div class="slider" title="Narration rate">
+            🏃‍♂️ Rate
+            <input id="rate" type="range" min="0.7" max="1.3" step="0.05" value="1.0" />
+            <span id="rateVal">1.00×</span>
+          </div>
+          <div class="slider" title="Narration volume">
+            🔊 Vol
+            <input id="vol" type="range" min="0" max="1" step="0.05" value="0.9" />
+            <span id="volVal">0.90</span>
+          </div>
+          <button class="warn" id="muteSfxBtn" title="Toggle ambient sound effects (synthetic)">🌬️ Ambient: On</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // ---------- Data (original narration + original beat structure; no book text) ----------
+    const CHAPTERS = [
+      {
+        title: "Chapter 1 — The River People",
+        tags: ["🛶 river", "🏔️ mountains", "🌿 calm"],
+        beats: [
+          { name:"Morning on the banks", dur:12, scene:"river", emoji:"🌊", textHi:"सुबह की ठंडी हवा नदी के ऊपर बह रही है। नावें धीरे-धीरे सरकती हैं, और दूर पहाड़ों की परछाईं पानी पर कांपती है।" },
+          { name:"A leader listens", dur:14, scene:"camp", emoji:"🔥", textHi:"शिव लोगों की बातें सुनता है—भूख, डर, और उम्मीद। वह आदेश कम, सवाल ज़्यादा पूछता है।" },
+          { name:"A strange invitation", dur:14, scene:"messenger", emoji:"📜", textHi:"एक संदेशवाहक आता है—सभ्य नगर, नियम, और एक प्रस्ताव। शिव की आँखों में संशय भी है और उत्सुकता भी।" },
+          { name:"Decision at dusk", dur:12, scene:"night", emoji:"🌙", textHi:"सूरज ढलता है। आग की लौ में चेहरों की छाया नाचती है। शिव फैसला करता है—चलना है, क्योंकि ठहरना भी तो एक जोखिम है।" },
+        ]
+      },
+      {
+        title: "Chapter 2 — Crossing into Meluha",
+        tags: ["🚪 gates", "🏛️ city", "✨ wonder"],
+        beats: [
+          { name:"Road through the pass", dur:14, scene:"mountains", emoji:"🏔️", textHi:"संकरे दर्रे से गुजरते हुए कदमों की गूंज सुनाई देती है। ऊँचाई पर हवा तेज़ है, लेकिन मंज़िल की गंध पास आती जा रही है।" },
+          { name:"First sight of order", dur:15, scene:"city", emoji:"🏛️", textHi:"सामने व्यवस्थित सड़कें, साफ़ पानी, और पहरेदारों की अनुशासित मुद्रा। यह जगह किसी सपने जैसी—और थोड़ा-सा डरावनी भी।" },
+          { name:"Ritual of welcome", dur:14, scene:"hall", emoji:"🪷", textHi:"अतिथि का स्वागत रस्मों से होता है। यहाँ हर चीज़ का नियम है—कदम, शब्द, और मौन तक का।" },
+          { name:"A question of destiny", dur:12, scene:"spark", emoji:"✨", textHi:"कुछ लोग शिव को देखकर चुप हो जाते हैं। जैसे किसी पुरानी भविष्यवाणी का पन्ना अचानक खुल गया हो।" },
+        ]
+      },
+      {
+        title: "Chapter 3 — The Blue Mark",
+        tags: ["🧪 mystery", "🧿 omen", "⚖️ duty"],
+        beats: [
+          { name:"A drink, a test", dur:14, scene:"lab", emoji:"⚗️", textHi:"एक औषधि—कहते हैं स्वास्थ्य देती है। शिव पीता है, लेकिन भीतर कुछ बदलने लगता है।" },
+          { name:"Whispers in corridors", dur:14, scene:"corridor", emoji:"🕯️", textHi:"गलियारों में फुसफुसाहटें हैं। लोग कहानियाँ जोड़ते हैं—संकेत, चिन्ह, और जिम्मेदारी का भार।" },
+          { name:"Not hero, not villain", dur:15, scene:"mirror", emoji:"🪞", textHi:"शिव अपने आप से पूछता है—मैं कौन हूँ? एक आदमी, या किसी उम्मीद का बहाना?" },
+          { name:"A vow begins", dur:12, scene:"oath", emoji:"🛡️", textHi:"अगर अन्याय है, तो जवाब भी होगा। शिव तय करता है—सच जानना है, और सही के साथ खड़े रहना है।" },
+        ]
+      },
+      {
+        title: "Chapter 4 — Training & Tension",
+        tags: ["🏹 training", "🛡️ guards", "⚡ conflict"],
+        beats: [
+          { name:"Discipline of the city", dur:14, scene:"training", emoji:"🏹", textHi:"अभ्यास-मैदान में सांसों की लय है। हर वार में गणित है, हर कदम में धैर्य।" },
+          { name:"A friendly challenge", dur:13, scene:"sparring", emoji:"🤼", textHi:"किसी की मुस्कान चुनौती बन जाती है। शिव लड़ता नहीं—सीखता है, और सामने वाला भी।" },
+          { name:"Rumors of a threat", dur:15, scene:"storm", emoji:"🌩️", textHi:"शहर के बाहर किसी खतरे की खबरें हैं। लोग डर को शब्दों में ढालते हैं, ताकि डर कम लगे।" },
+          { name:"Resolve under the lamp", dur:12, scene:"night", emoji:"🏮", textHi:"रात के दीपक के नीचे योजनाएँ बनती हैं। शिव को समझ आता है—यह यात्रा अब केवल उसकी नहीं रही।" },
+        ]
+      },
+      {
+        title: "Chapter 5 — March to the Unknown",
+        tags: ["🥾 journey", "🗺️ strategy", "🔥 courage"],
+        beats: [
+          { name:"Leaving the walls", dur:14, scene:"gate", emoji:"🚪", textHi:"द्वार पीछे छूटते हैं। सामने खुला रास्ता—और उससे भी खुली अनिश्चितता।" },
+          { name:"Campfire counsel", dur:14, scene:"camp", emoji:"🔥", textHi:"आग के पास सलाह-मशवरा होता है। कोई अपने डर को हँसी में छुपाता है, कोई अपने भरोसे को चुप्पी में।" },
+          { name:"First clash", dur:13, scene:"combat", emoji:"⚔️", textHi:"एक झड़प—तेज़, अव्यवस्थित, और सीख से भरी। शिव समझता है कि नेतृत्व का अर्थ आगे रहना नहीं, साथ रहना है।" },
+          { name:"Aftermath & compassion", dur:12, scene:"dawn", emoji:"🌅", textHi:"भोर में धुआँ कम होता है, सच ज्यादा। घायल, थके चेहरे—और फिर भी किसी को छोड़ न देने का निर्णय।" },
+        ]
+      }
+    ];
+
+    // ---------- Helpers ----------
+    const el = (id)=>document.getElementById(id);
+    const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
+    const fmtTime = (s)=>{
+      s = Math.max(0, Math.floor(s));
+      const m = Math.floor(s/60), r = s%60;
+      return `${m}:${String(r).padStart(2,'0')}`;
+    };
+
+    // ---------- State ----------
+    const state = {
+      chapterIdx: 0,
+      beatIdx: 0,
+      playing: false,
+      t0: performance.now(),
+      beatStart: performance.now(),
+      beatElapsed: 0,
+      voiceURI: "auto",
+      rate: 1.0,
+      volume: 0.9,
+      ambientOn: true,
+      lastSpeakKey: "",
+      reducedMotion: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    };
+
+    // ---------- Speech synthesis ----------
+    const synth = window.speechSynthesis;
+    let voices = [];
+    function loadVoices(){
+      voices = (synth && synth.getVoices) ? synth.getVoices() : [];
+      const sel = el('voiceSelect');
+      sel.innerHTML = '';
+      const optAuto = document.createElement('option');
+      optAuto.value = 'auto';
+      optAuto.textContent = 'Auto voice';
+      sel.appendChild(optAuto);
+
+      // Prefer Hindi voices first, then any.
+      const sorted = [...voices].sort((a,b)=>{
+        const ah = (a.lang||"").toLowerCase().startsWith('hi');
+        const bh = (b.lang||"").toLowerCase().startsWith('hi');
+        if (ah !== bh) return ah ? -1 : 1;
+        return (a.lang||"").localeCompare(b.lang||"") || a.name.localeCompare(b.name);
+      });
+      for (const v of sorted){
+        const opt = document.createElement('option');
+        opt.value = v.voiceURI;
+        opt.textContent = `${v.name} (${v.lang})`;
+        sel.appendChild(opt);
+      }
+
+      // Keep selection if possible.
+      sel.value = (state.voiceURI && (state.voiceURI === 'auto' || sorted.some(v=>v.voiceURI===state.voiceURI)))
+        ? state.voiceURI : 'auto';
+
+      updateVoiceBadge();
+    }
+    if (synth){
+      loadVoices();
+      synth.onvoiceschanged = loadVoices;
+    }
+
+    function pickVoice(){
+      if (!voices.length) return null;
+      if (state.voiceURI && state.voiceURI !== 'auto'){
+        return voices.find(v=>v.voiceURI===state.voiceURI) || null;
+      }
+      // auto: pick Hindi if available
+      return voices.find(v => (v.lang||"").toLowerCase().startsWith('hi')) || voices[0] || null;
+    }
+
+    function speakBeat(chIdx, bIdx){
+      if (!synth || typeof SpeechSynthesisUtterance === 'undefined') return;
+      const beat = CHAPTERS[chIdx].beats[bIdx];
+      const key = `${chIdx}:${bIdx}:${state.rate}:${state.volume}:${state.voiceURI}`;
+      if (state.lastSpeakKey === key) return; // avoid repeating during rerenders
+      state.lastSpeakKey = key;
+
+      try { synth.cancel(); } catch(e){}
+
+      const u = new SpeechSynthesisUtterance(beat.textHi);
+      const v = pickVoice();
+      if (v) u.voice = v;
+      u.rate = clamp(state.rate, 0.7, 1.3);
+      u.volume = clamp(state.volume, 0, 1);
+      // Hindi hint; if voice is not Hindi, still fine.
+      u.lang = v?.lang || 'hi-IN';
+
+      // If user pauses, speechSynthesis pause can be flaky across browsers;
+      // we keep it simple: cancel on pause.
+      u.onend = ()=>{};
+      u.onerror = ()=>{};
+      synth.speak(u);
+
+      updateVoiceBadge();
+    }
+
+    function cancelSpeech(){
+      if (!synth) return;
+      try { synth.cancel(); } catch(e){}
+    }
+
+    // ---------- Ambient audio (synthetic, offline) ----------
+    let audioCtx = null;
+    let ambience = { on:false, gain:null, oscA:null, oscB:null, noise:null, noiseGain:null, filter:null, lfo:null, lfoGain:null };
+    function ensureAudio(){
+      if (audioCtx) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = new AC();
+    }
+    function startAmbient(){
+      ensureAudio();
+      if (!audioCtx || ambience.on) return;
+
+      const g = audioCtx.createGain();
+      g.gain.value = 0.08; // subtle
+      g.connect(audioCtx.destination);
+
+      // Two gentle oscillators (wind / drone)
+      const oscA = audioCtx.createOscillator();
+      oscA.type = 'sine';
+      oscA.frequency.value = 110;
+
+      const oscB = audioCtx.createOscillator();
+      oscB.type = 'triangle';
+      oscB.frequency.value = 220;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 800;
+      filter.Q.value = 0.7;
+
+      // Noise (very low, filtered)
+      const noiseBuf = audioCtx.createBuffer(1, audioCtx.sampleRate * 2, audioCtx.sampleRate);
+      const data = noiseBuf.getChannelData(0);
+      for (let i=0; i<data.length; i++) data[i] = (Math.random()*2-1) * 0.35;
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = noiseBuf;
+      noise.loop = true;
+
+      const noiseGain = audioCtx.createGain();
+      noiseGain.gain.value = 0.10;
+
+      // LFO for breathing effect
+      const lfo = audioCtx.createOscillator();
+      lfo.type = 'sine';
+      lfo.frequency.value = 0.06;
+
+      const lfoGain = audioCtx.createGain();
+      lfoGain.gain.value = 0.035; // modulation depth
+
+      lfo.connect(lfoGain);
+      lfoGain.connect(g.gain);
+
+      oscA.connect(filter);
+      oscB.connect(filter);
+      noise.connect(noiseGain);
+      noiseGain.connect(filter);
+      filter.connect(g);
+
+      oscA.start();
+      oscB.start();
+      noise.start();
+      lfo.start();
+
+      ambience = { on:true, gain:g, oscA, oscB, noise, noiseGain, filter, lfo, lfoGain };
+      updateAmbientTuning();
+    }
+    function stopAmbient(){
+      if (!audioCtx || !ambience.on) return;
+      try{
+        ambience.oscA.stop();
+        ambience.oscB.stop();
+        ambience.noise.stop();
+        ambience.lfo.stop();
+      }catch(e){}
+      ambience.on = false;
+    }
+    function updateAmbientTuning(){
+      if (!audioCtx || !ambience.on) return;
+      const scene = currentBeat().scene;
+      // Scene-based ambience tuning
+      const map = {
+        river:   {a: 98,  b: 196, cut: 900, noise: 0.18, vol: 0.10},
+        mountains:{a: 84, b: 168, cut: 650, noise: 0.15, vol: 0.09},
+        city:    {a: 110,b: 220, cut: 1000, noise: 0.10, vol: 0.08},
+        hall:    {a: 146,b: 292, cut: 850, noise: 0.08, vol: 0.07},
+        camp:    {a: 120,b: 240, cut: 700, noise: 0.14, vol: 0.09},
+        night:   {a: 72, b: 144, cut: 520, noise: 0.12, vol: 0.08},
+        storm:   {a: 62, b: 124, cut: 420, noise: 0.24, vol: 0.10},
+        combat:  {a: 130,b: 260, cut: 1200,noise: 0.10, vol: 0.08},
+        training:{a: 140,b: 280, cut: 1100,noise: 0.08, vol: 0.07},
+        sparring:{a: 150,b: 300, cut: 1150,noise: 0.09, vol: 0.07},
+        messenger:{a: 104,b: 208, cut: 950, noise: 0.11, vol: 0.08},
+        gate:    {a: 116,b: 232, cut: 1050,noise: 0.10, vol: 0.08},
+        dawn:    {a: 126,b: 252, cut: 980, noise: 0.11, vol: 0.08},
+        lab:     {a: 160,b: 320, cut: 1400,noise: 0.05, vol: 0.06},
+        corridor:{a: 148,b: 296, cut: 900, noise: 0.07, vol: 0.06},
+        mirror:  {a: 132,b: 264, cut: 820, noise: 0.06, vol: 0.06},
+        oath:    {a: 124,b: 248, cut: 760, noise: 0.08, vol: 0.07},
+        spark:   {a: 170,b: 340, cut: 1500,noise: 0.05, vol: 0.06}
+      };
+      const t = map[scene] || {a:110,b:220,cut:850,noise:0.10,vol:0.08};
+      ambience.oscA.frequency.setTargetAtTime(t.a, audioCtx.currentTime, 0.15);
+      ambience.oscB.frequency.setTargetAtTime(t.b, audioCtx.currentTime, 0.15);
+      ambience.filter.frequency.setTargetAtTime(t.cut, audioCtx.currentTime, 0.15);
+      ambience.noiseGain.gain.setTargetAtTime(t.noise, audioCtx.currentTime, 0.2);
+      ambience.gain.gain.setTargetAtTime(state.ambientOn ? t.vol : 0.0, audioCtx.currentTime, 0.2);
+    }
+
+    // ---------- UI render ----------
+    function currentChapter(){ return CHAPTERS[state.chapterIdx]; }
+    function currentBeat(){ return currentChapter().beats[state.beatIdx]; }
+
+    function renderChapterList(){
+      const wrap = el('chapterList');
+      wrap.innerHTML = '';
+      CHAPTERS.forEach((ch, idx)=>{
+        const card = document.createElement('div');
+        card.className = 'chapterCard' + (idx===state.chapterIdx ? ' active' : '');
+        card.tabIndex = 0;
+        card.setAttribute('role','button');
+        card.setAttribute('aria-label', `Select ${ch.title}`);
+        card.innerHTML = `
+          <div class="chapterTitle">
+            <span>${ch.title}</span>
+            <span class="tag">${ch.beats.length} beats</span>
+          </div>
+          <div class="chapterMeta">
+            ${ch.tags.map(t=>`<span class="tag">${t}</span>`).join('')}
+          </div>
+        `;
+        card.addEventListener('click', ()=>selectChapter(idx));
+        card.addEventListener('keydown', (e)=>{
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectChapter(idx); }
+        });
+        wrap.appendChild(card);
+      });
+    }
+
+    function renderBeatList(){
+      const list = el('beatList');
+      list.innerHTML = '';
+      const ch = currentChapter();
+      ch.beats.forEach((b, i)=>{
+        const row = document.createElement('div');
+        row.className = 'beat' + (i===state.beatIdx ? ' active' : '');
+        row.tabIndex = 0;
+        row.setAttribute('role','button');
+        row.setAttribute('aria-label', `Beat ${i+1}: ${b.name}`);
+        row.innerHTML = `
+          <div class="beatTop">
+            <div class="beatLabel">
+              <div class="beatIdx">${i+1}</div>
+              <p class="beatName">${b.emoji} ${b.name}</p>
+            </div>
+            <div class="beatMeta">${b.dur}s • ${b.scene}</div>
+          </div>
+          <p class="beatText">${escapeHTML(b.textHi)}</p>
+        `;
+        row.addEventListener('click', ()=>selectBeat(i, true));
+        row.addEventListener('keydown', (e)=>{
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectBeat(i, true); }
+        });
+        list.appendChild(row);
+      });
+
+      el('panelTitle').textContent = `Beats — ${ch.title}`;
+    }
+
+    function updateHUD(){
+      const ch = currentChapter();
+      const b = currentBeat();
+      el('hudTitle').textContent = ch.title;
+      el('hudSub').textContent = `${b.emoji} Beat ${state.beatIdx+1}/${ch.beats.length}: ${b.name} • Narration is original Hindi text`;
+      el('sceneName').textContent = b.scene;
+    }
+
+    function updateProgress(){
+      const b = currentBeat();
+      const p = clamp(state.beatElapsed / b.dur, 0, 1);
+      el('barFill').style.width = (p*100).toFixed(1) + '%';
+      const ch = currentChapter();
+      el('timeLabel').textContent = `Beat ${state.beatIdx+1}/${ch.beats.length} • ${fmtTime(state.beatElapsed)} / ${fmtTime(b.dur)}`;
+      const bar = document.querySelector('.bar[role="progressbar"]');
+      if (bar) bar.setAttribute('aria-valuenow', String(Math.round(p*100)));
+    }
+
+    function updatePlayButton(){
+      el('playBtn').textContent = state.playing ? '⏸️ Pause' : '▶️ Play';
+      el('hintLabel').textContent = state.playing
+        ? 'Playing narration + visuals'
+        : 'Press Play (or Space) to start';
+    }
+
+    function updateVoiceBadge(){
+      const v = pickVoice();
+      el('voiceName').textContent = v ? `${v.name} (${v.lang})` : (synth ? 'Unavailable' : 'Not supported');
+    }
+
+    function escapeHTML(s){
+      return String(s)
+        .replaceAll('&','&amp;')
+        .replaceAll('<','&lt;')
+        .replaceAll('>','&gt;')
+        .replaceAll('"','&quot;')
+        .replaceAll("'","&#039;");
+    }
+
+    function selectChapter(idx){
+      idx = clamp(idx, 0, CHAPTERS.length-1);
+      state.chapterIdx = idx;
+      state.beatIdx = 0;
+      state.beatElapsed = 0;
+      state.beatStart = performance.now();
+      state.lastSpeakKey = "";
+      renderChapterList();
+      renderBeatList();
+      updateHUD();
+      updateProgress();
+      updateAmbientTuning();
+      if (state.playing) speakBeat(state.chapterIdx, state.beatIdx);
+      scrollActiveIntoView();
+    }
+
+    function selectBeat(idx, userInitiated=false){
+      const ch = currentChapter();
+      idx = clamp(idx, 0, ch.beats.length-1);
+      state.beatIdx = idx;
+      state.beatElapsed = 0;
+      state.beatStart = performance.now();
+      state.lastSpeakKey = "";
+      renderBeatList();
+      updateHUD();
+      updateProgress();
+      updateAmbientTuning();
+      scrollActiveIntoView();
+
+      if (state.playing) speakBeat(state.chapterIdx, state.beatIdx);
+      else if (userInitiated){
+        // Speak once when user clicks a beat (gentle preview).
+        // Only if user gesture: allow audio context resume and optional speech.
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
+        speakBeat(state.chapterIdx, state.beatIdx);
+      }
+    }
+
+    function scrollActiveIntoView(){
+      const activeBeat = document.querySelector('.beat.active');
+      if (activeBeat) activeBeat.scrollIntoView({ block:'nearest', inline:'nearest' });
+      const activeCh = document.querySelector('.chapterCard.active');
+      if (activeCh) activeCh.scrollIntoView({ block:'nearest', inline:'nearest' });
+    }
+
+    // ---------- Playback logic ----------
+    function play(){
+      state.playing = true;
+      state.beatStart = performance.now() - state.beatElapsed*1000;
+      updatePlayButton();
+
+      // Audio: speech + ambient
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
+      if (state.ambientOn) startAmbient();
+      updateAmbientTuning();
+
+      speakBeat(state.chapterIdx, state.beatIdx);
+    }
+
+    function pause(){
+      state.playing = false;
+      updatePlayButton();
+      cancelSpeech(); // simple & consistent
+      updateAmbientTuning(); // will drop gain to 0 if ambient off; if on, keep softly (we keep it on)
+    }
+
+    function togglePlay(){
+      // Ensure audio context is started on a user gesture if possible
+      ensureAudio();
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
+      if (!state.playing) play(); else pause();
+    }
+
+    function nextBeat(){
+      const ch = currentChapter();
+      if (state.beatIdx < ch.beats.length-1){
+        selectBeat(state.beatIdx+1);
+      } else {
+        // next chapter if exists
+        if (state.chapterIdx < CHAPTERS.length-1){
+          selectChapter(state.chapterIdx+1);
+        } else {
+          // end
+          state.beatElapsed = currentBeat().dur;
+          updateProgress();
+          pause();
+        }
+      }
+    }
+    function prevBeat(){
+      if (state.beatIdx > 0){
+        selectBeat(state.beatIdx-1);
+      } else if (state.chapterIdx > 0){
+        selectChapter(state.chapterIdx-1);
+        // go to last beat
+        const last = currentChapter().beats.length-1;
+        selectBeat(last);
+      } else {
+        // restart
+        selectBeat(0);
+      }
+    }
+    function replayBeat(){
+      state.beatElapsed = 0;
+      state.beatStart = performance.now();
+      state.lastSpeakKey = "";
+      updateProgress();
+      if (state.playing) speakBeat(state.chapterIdx, state.beatIdx);
+      else speakBeat(state.chapterIdx, state.beatIdx);
+    }
+
+    // ---------- Canvas visuals ----------
+    const canvas = el('c');
+    const ctx = canvas.getContext('2d', { alpha: true });
+    let W=0,H=0,DPR=1;
+
+    function resize(){
+      const rect = canvas.getBoundingClientRect();
+      DPR = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+      W = Math.max(1, Math.floor(rect.width * DPR));
+      H = Math.max(1, Math.floor(rect.height * DPR));
+      canvas.width = W;
+      canvas.height = H;
+    }
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas);
+
+    const particles = [];
+    function seedParticles(n){
+      particles.length = 0;
+      for (let i=0;i<n;i++){
+        particles.push({
+          x: Math.random(),
+          y: Math.random(),
+          z: Math.random(),
+          vx: (Math.random()*2-1)*0.08,
+          vy: (Math.random()*2-1)*0.06,
+          r: Math.random()*1.2 + 0.3
+        });
+      }
+    }
+    seedParticles(120);
+
+    function lerp(a,b,t){ return a + (b-a)*t; }
+
+    function drawEmoji(text, x, y, size, alpha=1){
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.font = `${size}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji", system-ui`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, x, y);
+      ctx.restore();
+    }
+
+    function gradientBG(scene){
+      const g = ctx.createLinearGradient(0,0,0,H);
+      if (scene === 'night' || scene === 'corridor' || scene === 'mirror'){
+        g.addColorStop(0, 'rgba(10,14,40,1)');
+        g.addColorStop(1, 'rgba(2,4,14,1)');
+      } else if (scene === 'storm'){
+        g.addColorStop(0, 'rgba(12,18,48,1)');
+        g.addColorStop(1, 'rgba(8,10,24,1)');
+      } else if (scene === 'dawn'){
+        g.addColorStop(0, 'rgba(46,26,56,1)');
+        g.addColorStop(0.5,'rgba(38,42,92,1)');
+        g.addColorStop(1, 'rgba(8,16,40,1)');
+      } else if (scene === 'river'){
+        g.addColorStop(0, 'rgba(10,22,60,1)');
+        g.addColorStop(1, 'rgba(6,10,24,1)');
+      } else {
+        g.addColorStop(0, 'rgba(12,18,48,1)');
+        g.addColorStop(1, 'rgba(6,10,24,1)');
+      }
+      ctx.fillStyle = g;
+      ctx.fillRect(0,0,W,H);
+
+      // soft vignette
+      const v = ctx.createRadialGradient(W*0.5,H*0.35,Math.min(W,H)*0.1, W*0.5,H*0.5,Math.max(W,H)*0.75);
+      v.addColorStop(0, 'rgba(255,255,255,0.02)');
+      v.addColorStop(1, 'rgba(0,0,0,0.55)');
+      ctx.fillStyle = v;
+      ctx.fillRect(0,0,W,H);
+    }
+
+    function drawMountains(t, intensity=1){
+      const baseY = H*0.68;
+      const layers = [
+        { y: baseY + H*0.12, c:'rgba(255,255,255,0.06)', a:0.8, wig:0.9, sp:0.03 },
+        { y: baseY + H*0.06, c:'rgba(124,92,255,0.10)', a:0.9, wig:1.2, sp:0.05 },
+        { y: baseY,           c:'rgba(24,224,201,0.10)', a:1.0, wig:1.6, sp:0.07 },
+      ];
+
+      for (let li=0; li<layers.length; li++){
+        const L = layers[li];
+        ctx.save();
+        ctx.globalAlpha = 0.95 * L.a;
+        ctx.fillStyle = L.c;
+        ctx.beginPath();
+        ctx.moveTo(0, H);
+        const steps = 22;
+        for (let i=0; i<=steps; i++){
+          const x = (i/steps)*W;
+          const n = Math.sin((i*0.9) + t*L.sp) * (H*0.05*L.wig*intensity)
+                  + Math.cos((i*0.5) - t*L.sp*0.8) * (H*0.03*L.wig*intensity);
+          const y = L.y - Math.abs(n) - (li*H*0.03);
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(W, H);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      drawEmoji("🏔️", W*0.16, H*0.62, Math.min(W,H)*0.12, 0.9);
+      drawEmoji("🏔️", W*0.82, H*0.64, Math.min(W,H)*0.10, 0.85);
+    }
+
+    function drawRiver(t){
+      // river ribbon
+      const y0 = H*0.72;
+      ctx.save();
+      ctx.globalAlpha = 0.9;
+      ctx.fillStyle = 'rgba(24,224,201,0.10)';
+      ctx.beginPath();
+      ctx.moveTo(0, H);
+      ctx.lineTo(0, y0);
+      const steps = 18;
+      for (let i=0;i<=steps;i++){
+        const x = (i/steps)*W;
+        const y = y0 + Math.sin((i*0.6)+t*0.9)*H*0.03 + Math.cos((i*0.25)-t*0.7)*H*0.02;
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(W, H);
+      ctx.closePath();
+      ctx.fill();
+
+      // highlights
+      ctx.globalAlpha = 0.35;
+      ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+      ctx.lineWidth = Math.max(1, 2*DPR);
+      for (let k=0;k<3;k++){
+        ctx.beginPath();
+        for (let i=0;i<=steps;i++){
+          const x = (i/steps)*W;
+          const y = (y0 + (k-1)*H*0.02) + Math.sin((i*0.65)+t*(1.05+k*0.12))*H*0.02;
+          if (i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      drawEmoji("🛶", W*0.62 + Math.sin(t*0.8)*W*0.06, H*0.77 + Math.cos(t*0.7)*H*0.01, Math.min(W,H)*0.085, 0.92);
+      drawEmoji("🌊", W*0.20, H*0.79, Math.min(W,H)*0.10, 0.7);
+    }
+
+    function drawCity(t){
+      // skyline blocks
+      ctx.save();
+      const ground = H*0.76;
+      ctx.fillStyle = 'rgba(255,255,255,0.06)';
+      ctx.fillRect(0, ground, W, H-ground);
+
+      // buildings
+      for (let i=0;i<16;i++){
+        const bw = W*(0.03 + Math.random()*0.05);
+        const x = (i/16)*W + Math.sin((t*0.06)+i)*W*0.002;
+        const h = H*(0.12 + (i%5)*0.03);
+        ctx.fillStyle = (i%3===0) ? 'rgba(124,92,255,0.14)' : 'rgba(24,224,201,0.10)';
+        ctx.fillRect(x, ground-h, bw, h);
+      }
+
+      // road perspective
+      ctx.globalAlpha = 0.85;
+      ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+      ctx.lineWidth = Math.max(1, 2*DPR);
+      ctx.beginPath();
+      ctx.moveTo(W*0.1, H);
+      ctx.lineTo(W*0.45, ground);
+      ctx.lineTo(W*0.55, ground);
+      ctx.lineTo(W*0.9, H);
+      ctx.stroke();
+
+      ctx.restore();
+
+      drawEmoji("🏛️", W*0.52, H*0.60, Math.min(W,H)*0.14, 0.95);
+      drawEmoji("🚪", W*0.18, H*0.70, Math.min(W,H)*0.10, 0.9);
+    }
+
+    function drawHall(t){
+      // pillars
+      ctx.save();
+      const top = H*0.18, bottom = H*0.82;
+      const cols = 7;
+      for (let i=0;i<cols;i++){
+        const x = (i/(cols-1))*W;
+        const w = W*0.06;
+        const sway = Math.sin(t*0.45 + i)*W*0.002;
+        ctx.fillStyle = 'rgba(255,255,255,0.06)';
+        ctx.fillRect(x-w/2 + sway, top, w, bottom-top);
+        ctx.fillStyle = 'rgba(255,255,255,0.08)';
+        ctx.fillRect(x-w/2 + sway, top, w, H*0.02);
+      }
+
+      // floor lines
+      ctx.globalAlpha = 0.7;
+      ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+      ctx.lineWidth = Math.max(1, 1.5*DPR);
+      for (let k=0;k<10;k++){
+        const y = lerp(H*0.55, H*0.98, k/9);
+        ctx.beginPath();
+        ctx.moveTo(W*0.12, y);
+        ctx.lineTo(W*0.88, y);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      drawEmoji("🪷", W*0.50, H*0.62, Math.min(W,H)*0.13, 0.92);
+      drawEmoji("🕯️", W*0.68, H*0.67, Math.min(W,H)*0.10, 0.9);
+    }
+
+    function drawCamp(t){
+      // ground
+      ctx.save();
+      ctx.fillStyle = 'rgba(255,255,255,0.04)';
+      ctx.fillRect(0, H*0.72, W, H*0.28);
+
+      // tent silhouettes
+      ctx.globalAlpha = 0.9;
+      for (let i=0;i<6;i++){
+        const x = W*(0.1 + i*0.15) + Math.sin(t*0.2+i)*W*0.004;
+        const y = H*0.74;
+        ctx.fillStyle = 'rgba(0,0,0,0.22)';
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x+W*0.06, y);
+        ctx.lineTo(x+W*0.03, y-H*0.10);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // fire particles
+      ctx.save();
+      const fx = W*0.52, fy = H*0.77;
+      for (let i=0;i<36;i++){
+        const a = Math.random()*Math.PI*2;
+        const r = Math.random()*W*0.02;
+        const px = fx + Math.cos(a)*r;
+        const py = fy - Math.abs(Math.sin(a))*H*0.06 - Math.random()*H*0.02;
+        ctx.fillStyle = `rgba(255, ${120+Math.random()*90}, ${20+Math.random()*40}, ${0.18+Math.random()*0.25})`;
+        ctx.beginPath();
+        ctx.arc(px, py, (2+Math.random()*4)*DPR, 0, Math.PI*2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      drawEmoji("🔥", W*0.52, H*0.77, Math.min(W,H)*0.12, 0.95);
+    }
+
+    function drawStorm(t){
+      // rain streaks
+      ctx.save();
+      ctx.globalAlpha = 0.55;
+      ctx.strokeStyle = 'rgba(200,220,255,0.18)';
+      ctx.lineWidth = Math.max(1, 1.2*DPR);
+      const n = state.reducedMotion ? 40 : 120;
+      for (let i=0;i<n;i++){
+        const x = ((i*97) % 1000) / 1000 * W;
+        const y = (((i*173) % 1000) / 1000 * H + (t*90)%(H)) - H*0.2;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x - W*0.02, y + H*0.08);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // lightning occasionally
+      const flash = (Math.sin(t*1.3) > 0.995) ? 1 : 0;
+      if (flash){
+        ctx.save();
+        ctx.fillStyle = 'rgba(255,255,255,0.25)';
+        ctx.fillRect(0,0,W,H);
+        ctx.restore();
+        drawEmoji("⚡", W*0.60, H*0.35, Math.min(W,H)*0.16, 0.95);
+      }
+    }
+
+    function drawTraining(t){
+      ctx.save();
+      // ground grid
+      ctx.globalAlpha = 0.75;
+      ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+      ctx.lineWidth = Math.max(1, 1.2*DPR);
+      const rows = 10, cols = 12;
+      for (let r=0;r<=rows;r++){
+        const y = lerp(H*0.35, H*0.95, r/rows);
+        ctx.beginPath();
+        ctx.moveTo(W*0.08, y);
+        ctx.lineTo(W*0.92, y);
+        ctx.stroke();
+      }
+      for (let c=0;c<=cols;c++){
+        const x = lerp(W*0.08, W*0.92, c/cols);
+        ctx.beginPath();
+        ctx.moveTo(x, H*0.35);
+        ctx.lineTo(x, H*0.95);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      drawEmoji("🏹", W*0.30, H*0.62, Math.min(W,H)*0.14, 0.92);
+      drawEmoji("🛡️", W*0.62, H*0.66, Math.min(W,H)*0.14, 0.92);
+    }
+
+    function drawCombat(t){
+      // dust
+      ctx.save();
+      ctx.globalAlpha = 0.4;
+      for (let i=0;i< (state.reducedMotion?50:140); i++){
+        const p = particles[i % particles.length];
+        const x = (p.x*W + Math.sin(t*0.8+p.z*6)*W*0.02) % W;
+        const y = (H*0.70 + (p.y*H*0.30) + Math.cos(t*0.6+p.z*6)*H*0.02);
+        ctx.fillStyle = 'rgba(255,255,255,0.05)';
+        ctx.beginPath();
+        ctx.arc(x, y, (p.r*2.2)*DPR, 0, Math.PI*2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // crossed weapons
+      drawEmoji("⚔️", W*0.50, H*0.56, Math.min(W,H)*0.17, 0.95);
+      drawEmoji("🛡️", W*0.68, H*0.60, Math.min(W,H)*0.14, 0.90);
+    }
+
+    function drawGate(t){
+      // gate arch
+      ctx.save();
+      const gx = W*0.5, gy = H*0.70;
+      ctx.globalAlpha = 0.9;
+      ctx.fillStyle = 'rgba(255,255,255,0.06)';
+      ctx.beginPath();
+      ctx.roundRect(W*0.30, H*0.28, W*0.40, H*0.50, 22*DPR);
+      ctx.fill();
+
+      ctx.globalAlpha = 1.0;
+      ctx.fillStyle = 'rgba(0,0,0,0.18)';
+      ctx.beginPath();
+      ctx.roundRect(W*0.36, H*0.34, W*0.28, H*0.38, 20*DPR);
+      ctx.fill();
+      ctx.restore();
+
+      drawEmoji("🚪", gx, gy - H*0.12, Math.min(W,H)*0.18, 0.95);
+      drawEmoji("🗺️", W*0.20, H*0.40, Math.min(W,H)*0.12, 0.85);
+    }
+
+    function drawLab(t){
+      ctx.save();
+      // glassy panels
+      ctx.globalAlpha = 0.9;
+      for (let i=0;i<6;i++){
+        const x = W*(0.12 + i*0.14);
+        const y = H*(0.26 + Math.sin(t*0.2+i)*0.01);
+        const w = W*0.11, h = H*0.42;
+        ctx.fillStyle = 'rgba(24,224,201,0.06)';
+        ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+        ctx.lineWidth = Math.max(1, 1.5*DPR);
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, 14*DPR);
+        ctx.fill(); ctx.stroke();
+      }
+      ctx.restore();
+
+      drawEmoji("⚗️", W*0.54, H*0.60, Math.min(W,H)*0.18, 0.95);
+      drawEmoji("🧪", W*0.35, H*0.58, Math.min(W,H)*0.13, 0.92);
+    }
+
+    function drawMirror(t){
+      ctx.save();
+      // mirror oval
+      ctx.globalAlpha = 0.95;
+      ctx.fillStyle = 'rgba(255,255,255,0.05)';
+      ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+      ctx.lineWidth = Math.max(1, 2*DPR);
+      ctx.beginPath();
+      ctx.ellipse(W*0.52, H*0.55, W*0.18, H*0.28, 0, 0, Math.PI*2);
+      ctx.fill(); ctx.stroke();
+
+      // ripple reflection
+      ctx.globalAlpha = 0.55;
+      ctx.strokeStyle = 'rgba(124,92,255,0.20)';
+      for (let k=0;k<5;k++){
+        const
